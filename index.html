@@ -53,7 +53,7 @@
   </div>
 
   <script>
-    // ADD YOUR 365 ENTRIES BELOW (Day 1 = Dec 25, Day 365 = Dec 24)
+    // ADD YOUR 365 ENTRIES BELOW (Day 1 = Dec 25, 2026, Day 365 = Dec 24, 2027)
     // Leave image: "" blank if a day only has a quote, or quote: "" blank if it only has a photo.
     const entries = [
       { quote: 'Day 1: "There is no right way to do the wrong thing. Character is a victory, not a gift."', image: "" },
@@ -71,16 +71,16 @@
       // Add more lines here up to 365!
     ];
 
-    // Calculate which day of the year it is (1 to 365)
-    // Currently set to Jan 2 to test Day 2. Change back to new Date() when done!
+    // Calculate which day it is starting from Dec 25, 2026 (Day 1) to Dec 24, 2027 (Day 365)
+    // Currently set to Dec 25, 2026 to test Day 1. Change back to new Date() when done testing!
     const now = new Date("2026-12-25T12:00:00");
-    const start = new Date(now.getFullYear(), 0, 0);
-    const diff = now - start;
+    const start = new Date(2026, 11, 25); // 11 = December in JavaScript
+    const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const oneDay = 1000 * 60 * 60 * 24;
-    const dayOfYear = Math.floor(diff / oneDay);
+    const dayOfYear = Math.round((todayMidnight - start) / oneDay) + 1;
 
     // Pick the entry for today (loops back around if you have fewer than 365 entries)
-    const index = (dayOfYear - 1) % entries.length;
+    const index = (((dayOfYear - 1) % entries.length) + entries.length) % entries.length;
     const todayEntry = entries[index];
 
     document.getElementById("day-number").textContent = "Day " + dayOfYear;
