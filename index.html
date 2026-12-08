@@ -1,4 +1,3 @@
-html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -57,35 +56,24 @@ html
     // ADD YOUR 365 ENTRIES BELOW (Day 1 = Jan 1, Day 365 = Dec 31)
     // Leave image: "" blank if a day only has a quote, or quote: "" blank if it only has a photo.
     const entries = [
-      { quote: "Day 1: "There is no right way to do the wrong thing. Character is a victory, not a gift."", image: "" },
-      { quote: "Day 2: "", image: "a.jpg" },
-      { quote: "Day 3: "", image: "aa.jpg" },
-      { quote: "Day 4: "When your nights are filled with lonliness and your days are dark with discouragement - when you can't seem to read or pray or do anything else - just sit still and let God love you.", image: "" },
-      { quote: "Day 5: "How beautiful a day can be when kindness touches it."", image: "" },
-      { quote: "Day 6: "", image: "ab.jpg" },
-      { quote: "Day 7: "Giving: The best thing to give your enemy is forgiveness; an opponent, tolerance; a friend, your heart; your child, a good example; yourself, respect; all mean, charity."", image: "" },
-      { quote: "Day 8: "", image: "ac.jpg" },
-      { quote: "Day 9: "", image: "ad.jpg" },
-      { quote: "Day 10: "When I grow up, I want to be a little boy." -Joseph Heller", image: "" },  
-      { quote: "Day 8: "Courage doesn't always roar. Sometimes courage is the quiet voice at the end of the day saying, ‘I will try again tomorrow.’” —Mary Anne Radmacher", image: "" },
-      { quote: "Day 8: Start where you are. Use what you have. Do what you can.", image: "" },
-      { quote: "Day 8: Start where you are. Use what you have. Do what you can.", image: "" },
-      { quote: "Day 8: Start where you are. Use what you have. Do what you can.", image: "" },
-      { quote: "Day 8: Start where you are. Use what you have. Do what you can.", image: "" },
-      { quote: "Day 8: Start where you are. Use what you have. Do what you can.", image: "" },
-      { quote: "Day 8: Start where you are. Use what you have. Do what you can.", image: "" },
-      { quote: "Day 8: Start where you are. Use what you have. Do what you can.", image: "" },
-      { quote: "Day 8: Start where you are. Use what you have. Do what you can.", image: "" },
-                  
-
-
-
-        
+      { quote: 'Day 1: "There is no right way to do the wrong thing. Character is a victory, not a gift."', image: "" },
+      { quote: "", image: "a.jpg" },
+      { quote: "", image: "aa.jpg" },
+      { quote: 'Day 4: "When your nights are filled with loneliness and your days are dark with discouragement - when you can\'t seem to read or pray or do anything else - just sit still and let God love you."', image: "" },
+      { quote: 'Day 5: "How beautiful a day can be when kindness touches it."', image: "" },
+      { quote: "", image: "ab.jpg" },
+      { quote: 'Day 7: "Giving: The best thing to give your enemy is forgiveness; an opponent, tolerance; a friend, your heart; your child, a good example; yourself, respect; all men, charity."', image: "" },
+      { quote: "", image: "ac.jpg" },
+      { quote: "", image: "ad.jpg" },
+      { quote: 'Day 10: "When I grow up, I want to be a little boy." - Joseph Heller', image: "" },  
+      { quote: 'Day 11: "Courage doesn\'t always roar. Sometimes courage is the quiet voice at the end of the day saying, ‘I will try again tomorrow.’" — Mary Anne Radmacher', image: "" },
+      { quote: "Day 12: Start where you are. Use what you have. Do what you can.", image: "" }
       // Add more lines here up to 365!
     ];
 
     // Calculate which day of the year it is (1 to 365)
-    const now = new Date("2026-12-09T12:00:00");
+    // Currently set to Jan 2 to test Day 2. Change back to new Date() when done!
+    const now = new Date("2026-01-02T12:00:00");
     const start = new Date(now.getFullYear(), 0, 0);
     const diff = now - start;
     const oneDay = 1000 * 60 * 60 * 24;
