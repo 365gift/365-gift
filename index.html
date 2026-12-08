@@ -54,55 +54,59 @@
 
   <script>
     // ADD YOUR 365 ENTRIES BELOW (Day 1 = Dec 25, 2026, Day 365 = Dec 24, 2027)
-    // Leave image: "" blank if a day only has a quote, or quote: "" blank if it only has a photo.
     const entries = [
-      { quote: '"There is no right way to do the wrong thing. Character is a victory, not a gift."', image: "" },
+      { quote: 'Day 1: "There is no right way to do the wrong thing. Character is a victory, not a gift."', image: "" },
       { quote: "", image: "a.jpg" },
       { quote: "", image: "aa.jpg" },
-      { quote: '"When your nights are filled with loneliness and your days are dark with discouragement - when you can\'t seem to read or pray or do anything else - just sit still and let God love you."', image: "" },
-      { quote: '"How beautiful a day can be when kindness touches it."', image: "" },
+      { quote: 'Day 4: "When your nights are filled with loneliness and your days are dark with discouragement - when you can\'t seem to read or pray or do anything else - just sit still and let God love you."', image: "" },
+      { quote: 'Day 5: "How beautiful a day can be when kindness touches it."', image: "" },
       { quote: "", image: "ab.jpg" },
-      { quote: '"Giving: The best thing to give your enemy is forgiveness; an opponent, tolerance; a friend, your heart; your child, a good example; yourself, respect; all men, charity."', image: "" },
+      { quote: 'Day 7: "Giving: The best thing to give your enemy is forgiveness; an opponent, tolerance; a friend, your heart; your child, a good example; yourself, respect; all men, charity."', image: "" },
       { quote: "", image: "ac.jpg" },
       { quote: "", image: "ad.jpg" },
-      { quote: '"When I grow up, I want to be a little boy." - Joseph Heller', image: "" },  
-      { quote: '"Courage doesn\'t always roar. Sometimes courage is the quiet voice at the end of the day saying, ‘I will try again tomorrow.’" — Mary Anne Radmacher', image: "" },
-      { quote: "", image: "ae.jpg" },
-      { quote: "", image: "af.jpg" },
-      { quote: '"Some people grumble because roses have thorns. I am thankful that thorns have roses." -Karr', image: "" },
-      { quote: "", image: "ag.jpg" },
-      { quote: '"Words break no bones, but they do break hearts."', image: "" },
-      { quote: "", image: "ma.jpg" },
-      { quote: "", image: "mb.jpg" },
-      { quote: '"Worry often gives a small thing a big shadow." -Swedish proverb', image: "" },
-      { quote: '"When I started counting my blessings, my whole life turned around." -Willie Nelson', image: "" },
-      { quote: "", image: "mc.jpg" },
-      
+      { quote: 'Day 10: "When I grow up, I want to be a little boy." - Joseph Heller', image: "" },  
+      { quote: 'Day 11: "Courage doesn\'t always roar. Sometimes courage is the quiet voice at the end of the day saying, ‘I will try again tomorrow.’" — Mary Anne Radmacher', image: "" },
+      { quote: "Day 12: Start where you are. Use what you have. Do what you can.", image: "" }
       // Add more lines here up to 365!
     ];
 
-    // Calculate which day it is starting from Dec 25, 2026 (Day 1) to Dec 24, 2027 (Day 365)
-    // Currently set to Dec 25, 2026 to test Day 1. Change back to new Date() when done testing!
-    const now = new Date("2026-12-25T12:00:00");
-    const start = new Date(2026, 11, 25); // 11 = December in JavaScript
-    const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const start = new Date(2026, 11, 25); // Dec 25, 2026
     const oneDay = 1000 * 60 * 60 * 24;
-    const dayOfYear = Math.round((todayMidnight - start) / oneDay) + 1;
 
-    // Pick the entry for today (loops back around if you have fewer than 365 entries)
-    const index = (((dayOfYear - 1) % entries.length) + entries.length) % entries.length;
-    const todayEntry = entries[index];
+    function showEntry(currentDate) {
+      const todayMidnight = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate());
+      const dayOfYear = Math.round((todayMidnight - start) / oneDay) + 1;
 
-    document.getElementById("day-number").textContent = "Day " + dayOfYear;
-    
-    if (todayEntry.quote) {
-      document.getElementById("daily-quote").textContent = todayEntry.quote;
+      const index = (((dayOfYear - 1) % entries.length) + entries.length) % entries.length;
+      const todayEntry = entries[index];
+
+      // Show both the Day number and the simulated calendar date
+      const dateText = currentDate.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      document.getElementById("day-number").textContent = "Day " + dayOfYear + " (" + dateText + ")";
+
+      // Reset quote and image before loading the next day
+      const quoteEl = document.getElementById("daily-quote");
+      const imgEl = document.getElementById("daily-photo");
+
+      quoteEl.textContent = todayEntry.quote || "";
+
+      if (todayEntry.image) {
+        imgEl.src = todayEntry.image;
+        imgEl.style.display = "block";
+      } else {
+        imgEl.src = "";
+        imgEl.style.display = "none";
+      }
     }
-    if (todayEntry.image) {
-      const img = document.getElementById("daily-photo");
-      img.src = todayEntry.image;
-      img.style.display = "block";
-    }
+
+    // --- TEST MODE: Advances 1 day every 1 second (1000 milliseconds) ---
+    let simulatedDate = new Date(2026, 11, 25); // Start on Dec 25, 2026
+    showEntry(simulatedDate); // Show Day 1 immediately
+
+    setInterval(() => {
+      simulatedDate.setDate(simulatedDate.getDate() + 1); // Add 1 day
+      showEntry(simulatedDate);
+    }, 1000);
   </script>
 </body>
 </html>
