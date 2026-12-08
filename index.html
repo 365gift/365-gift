@@ -80,11 +80,8 @@
       const index = (((dayOfYear - 1) % entries.length) + entries.length) % entries.length;
       const todayEntry = entries[index];
 
-      // Show both the Day number and the simulated calendar date
-      const dateText = currentDate.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-      document.getElementById("day-number").textContent = "Day " + dayOfYear + " (" + dateText + ")";
+      document.getElementById("day-number").textContent = "Day " + dayOfYear;
 
-      // Reset quote and image before loading the next day
       const quoteEl = document.getElementById("daily-quote");
       const imgEl = document.getElementById("daily-photo");
 
@@ -99,14 +96,8 @@
       }
     }
 
-    // --- TEST MODE: Advances 1 day every 1 second (1000 milliseconds) ---
-    let simulatedDate = new Date(2026, 11, 25); // Start on Dec 25, 2026
-    showEntry(simulatedDate); // Show Day 1 immediately
-
-    setInterval(() => {
-      simulatedDate.setDate(simulatedDate.getDate() + 1); // Add 1 day
-      showEntry(simulatedDate);
-    }, 1000);
+    // LIVE MODE: Shows the entry for today's real date
+    showEntry(new Date());
   </script>
 </body>
 </html>
