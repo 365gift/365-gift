@@ -162,7 +162,7 @@ img {
       }
     }
 
-    // TEST MODE: Starts on Dec 25, 2026 (Day 1) and advances 1 day every 5 seconds
+    // TEST MODE: Starts on Dec 25, 2026 (Day 1) and advances 1 day every 2 seconds
     let testDayOffset = 0;
     function runTest() {
       const simulatedDate = new Date(2026, 11, 25 + testDayOffset);
@@ -171,7 +171,7 @@ img {
     }
 
     runTest();
-    setInterval(runTest, 5000);
+    setInterval(runTest, 2000);
   </script>
 </body>
 </html>
