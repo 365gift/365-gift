@@ -18,26 +18,20 @@
       text-align: center;
     }
     .card {
-  background: white;
-  padding: 24px;
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-  max-width: 1000px; /* Widened from 800px so photos get bigger on larger screens */
-  width: 95%;        /* Uses nearly the full width on mobile phones */
-  box-sizing: border-box;
-}
-img {
-  width: 100%;       /* Forces smaller photos to stretch to fill the card */
-  max-height: 75vh;  /* Keeps tall vertical photos from scrolling off the screen */
-  object-fit: contain; /* Keeps the full photo visible without cropping or stretching */
-  border-radius: 10px;
-  margin-bottom: 10px;
-  display: none;
-}
+      background: white;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      max-width: 1000px;
+      width: 95%;
+      box-sizing: border-box;
+    }
     img {
-      max-width: 100%;
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
       border-radius: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 10px;
       display: none;
     }
     p {
@@ -64,75 +58,70 @@ img {
   <script>
     // ADD YOUR 365 ENTRIES BELOW (Day 1 = Dec 25, 2026, Day 365 = Dec 24, 2027)
     const entries = [
-      { quote: '"There is no right way to do the wrong thing. Character is a victory, not a gift."', image: "" },
+      { quote: `"There is no right way to do the wrong thing. Character is a victory, not a gift."`, image: "" },
       { quote: "", image: "a.jpg" },
       { quote: "", image: "aa.jpg" },
-      { quote: '"When your nights are filled with loneliness and your days are dark with discouragement - when you can\'t seem to read or pray or do anything else - just sit still and let God love you."', image: "" },
-      { quote: '"How beautiful a day can be when kindness touches it."', image: "" },
+      { quote: `"When your nights are filled with loneliness and your days are dark with discouragement - when you can't seem to read or pray or do anything else - just sit still and let God love you."`, image: "" },
+      { quote: `"How beautiful a day can be when kindness touches it."`, image: "" },
       { quote: "", image: "ab.jpg" },
-      { quote: '"Giving: The best thing to give your enemy is forgiveness; an opponent, tolerance; a friend, your heart; your child, a good example; yourself, respect; all men, charity."', image: "" },
+      { quote: `"Giving: The best thing to give your enemy is forgiveness; an opponent, tolerance; a friend, your heart; your child, a good example; yourself, respect; all men, charity."`, image: "" },
       { quote: "", image: "ac.jpg" },
       { quote: "", image: "ad.jpg" },
-      { quote: '"When I grow up, I want to be a little boy." - Joseph Heller', image: "" },  
-      { quote: '"Courage doesn\'t always roar. Sometimes courage is the quiet voice at the end of the day saying, ‘I will try again tomorrow.’" — Mary Anne Radmacher', image: "" },
+      { quote: `"When I grow up, I want to be a little boy." - Joseph Heller`, image: "" },  
+      { quote: `"Courage doesn't always roar. Sometimes courage is the quiet voice at the end of the day saying, ‘I will try again tomorrow.’" — Mary Anne Radmacher`, image: "" },
       { quote: "", image: "ae.jpg" },
       { quote: "", image: "af.jpg" },
-      { quote: '"Some people grumble because roses have thorns. I am grateful that thorns have roses." -Karr', image: "" },
+      { quote: `"Some people grumble because roses have thorns. I am grateful that thorns have roses." -Karr`, image: "" },
       { quote: "", image: "ag.jpg" },
-      { quote: '"Words break no bones, but they do break hearts."', image: "" },  
+      { quote: `"Words break no bones, but they do break hearts."`, image: "" },  
       { quote: "", image: "ma.jpg" },
       { quote: "", image: "mb.jpg" },
       { quote: "", image: "mc.jpg" },
-      { quote: '"When I started counting my blessings, my whole life turned around." -Willie Nelson', image: "" },
+      { quote: `"When I started counting my blessings, my whole life turned around." -Willie Nelson`, image: "" },
       { quote: "", image: "md.jpg" },
-      { quote: '"The love of a family is life\'s greatest blessing." -Eva Burrows', image: "" },
+      { quote: `"The love of a family is life's greatest blessing." -Eva Burrows`, image: "" },
       { quote: "", image: "me.jpg" },  
       { quote: "", image: "mf.jpg" },
-      { quote: '"Worry often gives a small thing a big shadow." -Swedish proverb', image: "" },
-      { quote: '"As we express our gratitude, we must never forget that the highest appreciation is not to utter words, but to live by them." -John F. Kennedy', image: "" },  
+      { quote: `"Worry often gives a small thing a big shadow." -Swedish proverb`, image: "" },
+      { quote: `"As we express our gratitude, we must never forget that the highest appreciation is not to utter words, but to live by them." -John F. Kennedy`, image: "" },  
       { quote: "", image: "mg.jpg" }, 
-      { quote: '"It takes a special person to take delight in the good fortune of another person."', image: "" },
+      { quote: `"It takes a special person to take delight in the good fortune of another person."`, image: "" },
       { quote: "", image: "m.jpg" },
       { quote: "", image: "b.jpg" },
-      { quote: '"The older you get, the better you get. Unless you\'re a banana." -Betty White', image: "" },
+      { quote: `"The older you get, the better you get. Unless you're a banana." -Betty White`, image: "" },
       { quote: "", image: "ba.jpg" },
-      { quote: '"What sunshine is to flowers, smiles are to humanity. They are but trifles, but, scattered along life\'s path, the good they do is inconceivable." -Addison', image: "" },
+      { quote: `"What sunshine is to flowers, smiles are to humanity. They are but trifles, but, scattered along life's path, the good they do is inconceivable." -Addison`, image: "" },
       { quote: "", image: "bb.jpg" },
       { quote: "", image: "bc.jpg" },
-      { quote: '"Bad things do happen to good people. Our response to it is what is important."', image: "" },
-      { quote: '"The most important day is the day you decide you\'re good enough for you. It\'s the day you set yourself free." — Brittany Josephina', image: "" },
+      { quote: `"Bad things do happen to good people. Our response to it is what is important."`, image: "" },
+      { quote: `"The most important day is the day you decide you're good enough for you. It's the day you set yourself free." — Brittany Josephina`, image: "" },
       { quote: "", image: "bd.jpg" },
       { quote: "", image: "be.jpg" }, 
-      { quote: '"If you can't say anything nice, don't say anything at all."', image: "" },
+      { quote: `"If you can't say anything nice, don't say anything at all."`, image: "" },
       { quote: "", image: "bf.jpg" },
-      { quote: '"He is a wise man who does not grieve for the things which he has not but rejoices for those which he has." -Epictetus', image: "" },
+      { quote: `"He is a wise man who does not grieve for the things which he has not but rejoices for those which he has." -Epictetus`, image: "" },
       { quote: "", image: "n.jpg" }, 
       { quote: "", image: "na.jpg" },
       { quote: "", image: "nb.jpg" },
-      { quote: '"It is never too late to give up our prejudices." -Thoreau', image: "" },
-      { quote: '"The butterfly counts not months but moments and yet has time enough."', image: "" },
+      { quote: `"It is never too late to give up our prejudices." -Thoreau`, image: "" },
+      { quote: `"The butterfly counts not months but moments and yet has time enough."`, image: "" },
       { quote: "", image: "nc.jpg" },
       { quote: "", image: "nd.jpg" },
-      { quote: '"The really happy person is the one who can enjoy the scenery when he has to take a detour."', image: "" },
+      { quote: `"The really happy person is the one who can enjoy the scenery when he has to take a detour."`, image: "" },
       { quote: "", image: "ne.jpg" },
-      { quote: '"It is never too late to give up our prejudices." -Thoreau', image: "" },
+      { quote: `"It is never too late to give up our prejudices." -Thoreau`, image: "" },
       { quote: "", image: "nf.jpg" },
       { quote: "", image: "c.jpg" },
       { quote: "", image: "ca.jpg" },
-      { quote: '"There are many shadows, but remember, where there is a shadow there must be a light."', image: "" },
-      { quote: '"Well done is better than well said." -Benjamin Franklin', image: "" },
+      { quote: `"There are many shadows, but remember, where there is a shadow there must be a light."`, image: "" },
+      { quote: `"Well done is better than well said." -Benjamin Franklin`, image: "" },
       { quote: "", image: "cb.jpg" },
       { quote: "", image: "cc.jpg" },
       { quote: "", image: "cd.jpg" },
-      { quote: '"Love conquers all." -Virgil', image: "" },
+      { quote: `"Love conquers all." -Virgil`, image: "" },
       { quote: "", image: "ce.jpg" },
       { quote: "", image: "cf.jpg" },
-      { quote: '"If you find it in your heart to care for somebody else, you will have succeeded." -Maya Angelou', image: "" },
-        
-        
-        
-      
-      
+      { quote: `"If you find it in your heart to care for somebody else, you will have succeeded." -Maya Angelou`, image: "" },
       // Add more lines here up to 365!
     ];
 
