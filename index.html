@@ -456,16 +456,29 @@
       }
     }
 
-    // TEST MODE: Starts on Dec 25, 2026 (Day 1) and advances 1 day every 2 seconds
-    let testDayOffset = 0;
-    function runTest() {
-      const simulatedDate = new Date(2026, 11, 25 + testDayOffset);
-      showEntry(simulatedDate);
-      testDayOffset++;
-    }
+  // LIVE MODE: Shows today's entry starting Dec 25, 2026, and updates at midnight
+  function updateDailyEntry() {
+    showEntry(new Date());
+  }
 
-    runTest();
-    setInterval(runTest, 2000);
-  </script>
+  function scheduleMidnightUpdate() {
+    const now = new Date();
+    const nextMidnight = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate() + 1,
+      0, 0, 1 // 1 second past midnight
+    );
+    const msUntilMidnight = nextMidnight - now;
+
+    setTimeout(() => {
+      updateDailyEntry();
+      scheduleMidnightUpdate();
+    }, msUntilMidnight);
+  }
+
+  updateDailyEntry();
+  scheduleMidnightUpdate();
+</script>
 </body>
 </html>
